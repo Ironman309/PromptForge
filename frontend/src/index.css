@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100 font-sans antialiased;
+        transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        @apply bg-transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        @apply bg-gray-300 dark:bg-white/10 rounded-full;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        @apply bg-gray-400 dark:bg-white/20;
+    }
+}
+
+@layer components {
+
+    /* ── Buttons ── */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-brand-500 to-brand-600 hover:from-brand-600 hover:to-brand-700 text-white font-semibold rounded-xl shadow-lg shadow-brand-500/25 hover:shadow-brand-500/40 transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-200 font-semibold rounded-xl border border-gray-200 dark:border-gray-700 hover:border-brand-300 dark:hover:border-brand-600 hover:shadow-md transition-all duration-300;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg transition-all duration-200;
+    }
+
+    /* ── Cards ── */
+    .card {
+        @apply bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm hover:shadow-md transition-all duration-300;
+    }
+
+    /* ── Glass ── */
+    .glass {
+        @apply bg-white/70 dark:bg-gray-900/70 backdrop-blur-xl border border-white/20 dark:border-gray-700/30;
+    }
+
+    .glass-card {
+        @apply bg-white dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] backdrop-blur-xl rounded-3xl transition-all duration-500;
+    }
+
+    .glass-card:hover {
+        @apply bg-gray-50 dark:bg-white/[0.07] border-gray-300 dark:border-white/[0.15];
+    }
+
+    .glass-card-bright {
+        @apply bg-white dark:bg-white/[0.06] border border-gray-200 dark:border-white/[0.12] backdrop-blur-xl rounded-pill shadow-glass;
+    }
+
+    /* ── Workspace Inputs (theme-aware) ── */
+    .ws-input {
+        @apply w-full px-4 py-3 bg-gray-100 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-brand-500/50 focus:bg-gray-50 dark:focus:bg-white/[0.06] focus:shadow-glow transition-all duration-300;
+    }
+
+    .ws-select {
+        @apply w-full px-4 py-3 bg-gray-100 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08] rounded-xl text-gray-900 dark:text-white focus:outline-none focus:border-brand-500/50 focus:shadow-glow transition-all duration-300 appearance-none cursor-pointer;
+    }
+
+    .ws-select option {
+        @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-white;
+    }
+
+    .ws-label {
+        @apply block text-xs font-medium text-gray-500 dark:text-gray-400 mb-1.5 tracking-wide uppercase;
+    }
+
+    /* ── Original light-mode inputs (for non-dashboard pages) ── */
+    .input-field {
+        @apply w-full px-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all duration-200;
+    }
+
+    .select-field {
+        @apply w-full px-4 py-3 bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl text-gray-900 dark:text-gray-100 focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition-all duration-200 appearance-none cursor-pointer;
+    }
+
+    .label {
+        @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5;
+    }
+}
+
+/* ── Animations ── */
+@keyframes toastIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes toastOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+.toast-enter {
+    animation: toastIn 0.35s ease-out;
+}
+
+.toast-exit {
+    animation: toastOut 0.35s ease-in forwards;
+}
+
+/* ── Helpers ── */
+.gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-400 via-purple-400 to-pink-400;
+}
+
+.spinner {
+    @apply inline-block w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin;
+}
+
+/* Sidebar scroll */
+.sidebar-scroll::-webkit-scrollbar {
+    width: 3px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+    @apply bg-gray-300/60 rounded-full;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+    @apply bg-transparent;
+}
+
+/* Workspace gradient background — only in dark mode */
+.workspace-bg {
+    @apply bg-gray-50 dark:bg-transparent;
+    transition: background-color 0.3s ease;
+}
+
+.dark .workspace-bg {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 40%, #0f172a 100%);
+}
+
+/* Focus glow effect */
+.focus-glow:focus-within {
+    @apply shadow-glow;
+    border-color: rgba(99, 102, 241, 0.4);
+}
+
+/* Ambient glow orbs — only visible in dark mode */
+.ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.dark .ambient-orb {
+    opacity: 0.15;
+}
